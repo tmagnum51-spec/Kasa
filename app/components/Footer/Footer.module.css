@@ -1,0 +1,25 @@
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1.5rem 2rem; /* Ajustez selon vos marges habituelles */
+  border-top: 1px solid #eaeaea; /* Optionnel : une fine ligne de séparation au-dessus du footer */
+  font-family: inherit;
+  margin: 0 auto;
+  background-color: white;
+  height: 69px;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: #000;
+}
+
+.copyright {
+  font-size: 0.95rem;
+  color: #333;
+}

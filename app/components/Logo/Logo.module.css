@@ -1,0 +1,10 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.logo svg {
+  display: block;
+  flex-shrink: 0;
+}

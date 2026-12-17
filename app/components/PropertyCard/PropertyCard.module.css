@@ -1,0 +1,67 @@
+.PropertyCard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: transparent;
+  background-color: #ffffff;
+}
+
+.PropertyCardPicture {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: #f2eae4;
+  margin-bottom: 14px;
+}
+
+.PropertyCardPicture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.PropertyCard:hover .PropertyCardPicture img {
+  transform: scale(1.03);
+}
+
+.PropertyCardInfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background-color: #ffffff;
+}
+
+.PropertyCardTitle {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #141414;
+}
+
+.PropertyCardLocation {
+  margin: 0 0 24px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #6b6b6b;
+}
+
+.PropertyCardPrice {
+  margin: auto 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #141414;
+}
+
+.PropertyCardPrice span {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #6b6b6b;
+  margin-left: 2px;
+}
