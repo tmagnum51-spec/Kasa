@@ -29,7 +29,7 @@ const handleSubmit = async (e) => {
 
         if (response.ok) {
             // Rediriger vers la page d'accueil après une connexion réussie
-            router.push('/');
+            router.push('/home');
         } else {
             setError(data.message || 'Une erreur est survenue. Veuillez réessayer.');
         }

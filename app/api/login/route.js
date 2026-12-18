@@ -1,54 +1,76 @@
-
 import { API_URL } from '@/app/service/api';
 import { NextResponse } from 'next/server';
 
 export async function POST(request) {
   try {
-    const body = await request.json();
-
-    // 1. Appel vers le backend 
-    const backendResponse = await fetch(`${API_URL}/auth/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-
-    const data = await backendResponse.json();
-
-    // 2. Gestion des erreurs renvoyées par le backend 
-    if (!backendResponse.ok || !data.success) {
+    if (!API_URL) {
       return NextResponse.json(
-        { 
-          success: false, 
-          message: data.message || 'Identifiants invalides',
-          error: data.error 
-        },
-        { status: backendResponse.status || 401 }
+        { success: false, message: 'API_URL non configurée' },
+        { status: 500 }
       );
     }
 
-    // 3. Récupération du token depuis l'API
-    const token = data.data.token;
+    const body = await request.json();
+    const baseUrl = API_URL.replace(/\/+$/, '');
 
-    // 4. Création de la réponse et stockage du token dans un Cookie HttpOnly sécurisé
-    const response = NextResponse.json({ 
-      success: true, 
-      user: data.data.user 
+    // 1. Appel vers le backend
+    const backendResponse = await fetch(`${baseUrl}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      cache: 'no-store',
+    });
+
+    const rawText = await backendResponse.text();
+    let data = null;
+    try {
+      data = rawText ? JSON.parse(rawText) : null;
+    } catch {
+      data = null;
+    }
+
+    // 2. Gestion des erreurs renvoyées par le backend
+    if (!backendResponse.ok || data?.success === false) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: data?.message || data?.error || 'Identifiants invalides',
+          error: data?.error,
+        },
+        { status: backendResponse.ok ? 401 : backendResponse.status }
+      );
+    }
+
+    // 3. Récupération du token et de l'utilisateur
+    const token = data?.token ?? data?.data?.token;
+    const user = data?.user ?? data?.data?.user;
+
+    if (!token) {
+      return NextResponse.json(
+        { success: false, message: 'Token manquant dans la réponse du serveur' },
+        { status: 502 }
+      );
+    }
+
+    // 4. Stockage du token dans un Cookie HttpOnly
+    const response = NextResponse.json({
+      success: true,
+      user,
     });
 
     response.cookies.set({
       name: 'token',
       value: token,
-      httpOnly: true, // Empêche le JS côté client de lire le token (Anti-XSS)
+      httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
+      sameSite: 'lax',
       path: '/',
-      maxAge: 60 * 60 * 24 * 7, // 7 jours
+      maxAge: 60 * 60 * 24 * 7,
     });
 
     return response;
-
   } catch (error) {
+    console.error('POST /api/auth/login error:', error);
     return NextResponse.json(
       { success: false, message: 'Erreur de connexion au serveur' },
       { status: 500 }

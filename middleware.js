@@ -1,32 +1,35 @@
 import { NextResponse } from "next/server";
 
+const PROTECTED_EXACT = ["/profile"];
+const PROTECTED_PREFIXES = ["/home/"]; // protège /home/123, /home/123/edit, etc.
+
 export function middleware(request) {
-  const token = request.cookies.get('token')?.value;
+  const token = request.cookies.get("token")?.value;
   const currentPath = request.nextUrl.pathname;
 
-  const protectedRoutes = ['/profile',];
-  
-  const isProtectedRoute = protectedRoutes.some((route) => currentPath.startsWith(route));
+  const isProtectedRoute =
+    PROTECTED_EXACT.includes(currentPath) ||
+    PROTECTED_PREFIXES.some((prefix) => currentPath.startsWith(prefix));
 
-
-// Si c'est une route protégée et qu'il n'y a pas de token -> Redirection vers /login
   if (isProtectedRoute && !token) {
-    return NextResponse.redirect(new URL('/login', request.url));
+    const loginUrl = new URL("/login", request.url);
+    loginUrl.searchParams.set("next", currentPath);
+    return NextResponse.redirect(loginUrl);
+  }
 
+  if (currentPath === "/login" && token) {
+    return NextResponse.redirect(new URL("/home", request.url));
   }
-  if (currentPath.startsWith('/login') && token) {
-    return NextResponse.redirect(new URL('/home', request.url));
-  }
+
   return NextResponse.next();
 }
 
-  export const config = {
-    matcher: [
-      '/(auth)/login',
-      '/(auth)/register',
-      '/(auth)/a-propos',
-      '/(protected)/profile',
-      '/(protected)/home',
-
-    ]
-  };
+export const config = {
+  matcher: [
+    "/login",
+    "/register",
+    "/a-propos",
+    "/profile/:path*",
+    "/home/:path*",
+  ],
+};
