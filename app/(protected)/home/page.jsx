@@ -33,6 +33,43 @@ export default async function Home() {
             <PropertyCard key={property.id} property={property} />
           ))}
         </div>
+
+        <section className={styles.howItWorks}>
+          <div className={styles.howItWorksHeader}>
+            <h2>Comment ça marche ?</h2>
+            <p>
+              Que vous partiez pour un week-end improvisé, des vacances en
+              famille ou un voyage professionnel, Kasa vous aide à trouver un
+              lieu qui vous ressemble.
+            </p>
+          </div>
+
+          <div className={styles.stepsGrid}>
+            <article className={styles.stepCard}>
+              <h3>Recherchez</h3>
+              <p>
+                Entrez votre destination, vos dates et laissez Kasa faire le
+                reste
+              </p>
+            </article>
+
+            <article className={styles.stepCard}>
+              <h3>Réservez</h3>
+              <p>
+                Profitez d’une plateforme sécurisée et de profils d’hôtes
+                vérifiés.
+              </p>
+            </article>
+
+            <article className={styles.stepCard}>
+              <h3>Vivez l’expérience</h3>
+              <p>
+                Installez-vous, profitez de votre séjour, et sentez-vous chez
+                vous, partout.
+              </p>
+            </article>
+          </div>
+        </section>
       </main>
     </div>
   );

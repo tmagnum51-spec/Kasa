@@ -4,6 +4,7 @@
   width: 100%;
   background: transparent;
   background-color: #ffffff;
+  border-radius: 18px;
 }
 
 .PropertyCardPicture {
@@ -33,6 +34,8 @@
   flex-direction: column;
   flex: 1;
   background-color: #ffffff;
+  border-radius: 18px;
+  padding:20px;
 }
 
 .PropertyCardTitle {

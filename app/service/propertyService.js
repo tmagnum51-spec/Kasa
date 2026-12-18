@@ -1,25 +1,35 @@
-export async function getProperties(token) {
-  try {
-    const response = await fetch(`http://localhost:3001/api/properties`, {
-      headers: { Authorization: `Bearer ${token}` },
-      cache: "no-store",
-      method: "GET",
+import { API_URL } from "./api";
 
-    });
-    if (!response.ok) {
-      throw new Error(`erreur de récupération des propriétés: ${response.status}`);
+  export async function getPropertyById(propertyId, token) {
+
+    if (!propertyId) return null;
+    
+    const headers = {};
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
     }
-    const data = await response.json();
-    return data;
-  } catch (error) {
-    console.error("erreur de récupération des propriétés:", error);
-    throw error;
+    try {
+
+      const response = await fetch(`${API_URL}/api/properties/${propertyId}`, {
+        headers,
+        cache: "no-store",
+        method: "GET",
+
+      });
+      if (!response.ok) {
+        throw new Error(`erreur de récupération de la propriété: ${response.status}`);
+      }
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error("erreur de récupération des propriétés:", error);
+      throw error;
+    }
   }
-}
 
 export async function fetchAllProperties() {
   try {
-    const response = await fetch(`http://localhost:3001/api/properties`);
+    const response = await fetch(`${API_URL}/api/properties`);
     if (!response.ok) {
       throw new Error(`erreur de récupération des propriétés: ${response.status}`);
     }
