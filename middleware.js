@@ -26,6 +26,7 @@ export function middleware(request) {
 
 export const config = {
   matcher: [
+    "/",
     "/login",
     "/register",
     "/a-propos",

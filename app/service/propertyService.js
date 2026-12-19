@@ -1,5 +1,6 @@
 import { API_URL } from "./api";
 
+
   export async function getPropertyById(propertyId, token) {
 
     if (!propertyId) return null;
@@ -11,6 +12,7 @@ import { API_URL } from "./api";
     try {
 
       const response = await fetch(`${API_URL}/api/properties/${propertyId}`, {
+        
         headers,
         cache: "no-store",
         method: "GET",
@@ -29,7 +31,9 @@ import { API_URL } from "./api";
 
 export async function fetchAllProperties() {
   try {
-    const response = await fetch(`${API_URL}/api/properties`);
+    const response = await fetch(`${API_URL}/api/properties`, {
+      next: { revalidate: 60 }, // revalide toutes les 60s
+    });
     if (!response.ok) {
       throw new Error(`erreur de récupération des propriétés: ${response.status}`);
     }
